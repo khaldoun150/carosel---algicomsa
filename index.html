@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشة عمل الجي كوم 1 - عرض تقديمي</title>
+    <!-- استيراد خط عربي أنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #1a0b2e; /* بنفسجي غامق جداً */
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* تأثير خلفية متدرجة فخمة */
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, #3b1b5e, #0c0418);
+            z-index: -1;
+        }
+
+        /* حاوية العرض التقديمي */
+        .presentation-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* منطقة الشرائح */
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* تنسيق النصوص */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #f9d342; /* الأصفر الذهبي للعناوين الرئيسية */
+        }
+
+        h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .highlight {
+            color: #f9d342; /* الأصفر للنقاط الرئيسية */
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        ul {
+            list-style: none;
+            text-align: right;
+            display: inline-block;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-right: 25px;
+            position: relative;
+            color: #e0e0e0;
+        }
+
+        li::before {
+            content: "✦";
+            color: #f9d342;
+            position: absolute;
+            right: 0;
+            top: 2px;
+            font-size: 1.2rem;
+        }
+
+        .sub-text {
+            font-size: 1rem;
+            color: #b0b0b0;
+            margin-top: 5px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            color: #f9d342;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #f9d342;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            color: #f9d342;
+            font-weight: 900;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* أزرار التحكم */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            background: #f9d342;
+            color: #1a0b2e;
+            border-color: #f9d342;
+        }
+
+        .dots-container {
+            display: flex;
+            gap: 10px;
+            margin: 0 15px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #f9d342;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px #f9d342;
+        }
+
+        .slide-counter {
+            color: #ffffff;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* تنسيق للهواتف */
+        @media (max-width: 768px) {
+            .presentation-container {
+                padding: 20px;
+                height: 90vh;
+                width: 95%;
+            }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            .controls { padding: 8px 15px; gap: 10px; }
+            .nav-btn { width: 35px; height: 35px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="presentation-container">
+        <div class="slides-wrapper">
+            
+            <!-- الشريحة 1: العنوان -->
+            <div class="slide active" data-index="0">
+                <div class="logo-text">✦ ورشة عمل ✦</div>
+                <h1>الجي كوم 1</h1>
+                <p style="margin-top: 20px; font-size: 1.4rem;">استراتيجيات النمو والتسويق عبر السوشيال ميديا</p>
+                <div style="margin-top: 50px; font-size: 1.2rem; color: #aaa;">تقديم: <span class="highlight">فريق الخبراء</span></div>
+            </div>
+
+            <!-- الشريحة 2: أساسيات الكاروسيل -->
+            <div class="slide" data-index="1">
+                <h2>📱 أساسيات الكاروسيل الناجح</h2>
+                <p style="margin-bottom: 20px;">في <span class="highlight">تيك توك</span> و <span class="highlight">إنستقرام</span></p>
+                <ul>
+                    <li><span class="highlight">المقدمة الجذابة (The Hook):</span> أول شريحة يجب أن تخطف الأنفار وتجبر المستخدم على السحب.</li>
+                    <li><span class="highlight">القيمة المضافة (Value):</span> كل شريحة تقدم معلومة مفيدة، أو حل لمشكلة، أو سر من أسرار النجاح.</li>
+                    <li><span class="highlight">التسلسل المنطقي (Storytelling):</span> رحلة المستخدم من المشكلة إلى الحل بخطوات واضحة.</li>
+                    <li><span class="highlight">الدعوة لاتخاذ إجراء (CTA):</span> الشريحة الأخيرة دائماً تطلب التعليق، الحفظ، أو زيارة الرابط.</li>
+                    <li style="color:#f9d342;">💡 <span class="highlight">نصيحة:</span> بالنسبة لتيك توك، اجعل الرسائل أسرع وأكثر إيقاعاً. ولإنستقرام، ركز على الجماليات والعمق المعلوماتي.</li>
+                </ul>
+            </div>
+
+            <!-- الشريحة 3: التطبيق على المجال -->
+            <div class="slide" data-index="2">
+                <h2>🎯 تطبيق الكاروسيل على مجالك</h2>
+                <p style="margin-bottom: 30px;">المجال المستهدف: <span class="highlight">Algicomsa Store</span> (قطاع الصحة والتجميل والخدمات المتميزة)</p>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; width: 100%;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; width: 45%; min-width: 250px;">
+                        <h3 style="font-size:1.2rem; color:#f9d342;">على إنستقرام</h3>
+                        <ul>
+                            <li><span class="highlight">الجمال البصري:</span> صور عالية الجودة للمنتجات/الخدمات.</li>
+                            <li><span class="highlight">إثبات اجتماعي:</span> كاروسيل يعرض "قبل وبعد" أو شهادات العملاء.</li>
+                            <li><span class="highlight">تعليمي:</span> شرح مكونات المنتج وفوائده الطبية/التجميلية.</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; width: 45%; min-width: 250px;">
+                        <h3 style="font-size:1.2rem; color:#f9d342;">على تيك توك</h3>
+                        <ul>
+                            <li><span class="highlight">السرعة:</span> كاروسيل "خاطف" يوضح 3 خطوات سريعة لاستخدام المنتج.</li>
+                            <li><span class="highlight">التفاعل:</span> طرح سؤال في الشريحة الأولى لتشجيع التعليقات.</li>
+                            <li><span class="highlight">الاتجاهات:</span> ربط المحتوى بترندات الصوت والموسيقى الرائجة.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem; color:#aaa;">🔗 مثال تطبيقي: محتوى يشرح "كيف تحصل على بشرة صافية في 7 أيام" بمنتجات من Algicomsa.</p>
+            </div>
+
+            <!-- الشريحة 4: المنافسين والريفرنس مودل -->
+            <div class="slide" data-index="3">
+                <h2>🏆 أهم المنافسين ومراجع النجاح</h2>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; width: 45%; min-width: 200px;">
+                        <h3 style="font-size:1.3rem; color:#f9d342;">الحسابات الأجنبية</h3>
+                        <ul>
+                            <li><span class="highlight">@dermdoctor</span> (تعليم طب التجميل - كاروسيل معلوماتي ممتاز).</li>
+                            <li><span class="highlight">@skincarebytia</span> (عرض نتائج ومنتجات بجماليات عالية).</li>
+                            <li><span class="highlight">@dr.mike</span> (محتوى صحي وتوعوي بأسلوب سريع على تيك توك).</li>
+                        </ul>
+                        <p class="sub-text">الدرس المستفاد: الجمع بين العلم والجاذبية البصرية.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; width: 45%; min-width: 200px;">
+                        <h3 style="font-size:1.3rem; color:#f9d342;">الحسابات العربية</h3>
+                        <ul>
+                            <li><span class="highlight">@dr.ahmed_skincare</span> (خبير عربي في العناية بالبشرة، يقدم نصائح قيمة).</li>
+                            <li><span class="highlight">@beauty_arabia</span> (مجلة تجميل عربية تقدم مراجعات منتجات).</li>
+                            <li><span class="highlight">@saudi_fit_life</span> (محتوى صحي ولياقة عالي التفاعل).</li>
+                        </ul>
+                        <p class="sub-text">الدرس المستفاد: استخدام اللغة المحلية والثقة والوضوح.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 10px; font-size:0.9rem; color:#f9d342;">⭐ المرجع الأساسي: دراسة هيكل الكاروسيل الخاص بـ "Dermatologist Dr. Dray" و "هبة السيد" لتحقيق أعلى معدلات حفظ (Save).</p>
+            </div>
+
+            <!-- الشريحة 5: خطة النشر -->
+            <div class="slide" data-index="4">
+                <h2>📅 خطة النشر (3 أشهر)</h2>
+                <p style="margin-bottom: 20px;">المعادلة الذهبية: <span class="highlight">6 ريلز + 3 كاروسيل</span> شهرياً</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 600px; margin: 0 auto; text-align: right;">
+                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
+                        <span class="highlight">📍 الشهر الأول (الترسيخ):</span> <br> 2 كاروسيل "من نحن؟ وما هي منتجاتنا؟" + 6 ريلز تعريفية عن الفوائد.
+                    </div>
+                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
+                        <span class="highlight">📍 الشهر الثاني (التفاعل):</span> <br> 3 كاروسيل تعليمية "كيفية الاستخدام" + 6 ريلز تفاعلية (أسئلة وأجوبة، مسابقات).
+                    </div>
+                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
+                        <span class="highlight">📍 الشهر الثالث (التحويل):</span> <br> 3 كاروسيل "عروض وخصومات" + 6 ريلز لقصص نجاح العملاء وشهاداتهم.
+                    </div>
+                </div>
+                <p style="margin-top: 25px; font-size:0.9rem; color:#aaa;">يجب أن تتنوع الأوقات بين الصباح (لإنستقرام) والمساء (لتيك توك) حسب ذروة الجمهور.</p>
+            </div>
+
+            <!-- الشريحة 6: الخاتمة -->
+            <div class="slide" data-index="5">
+                <h1 style="font-size: 3rem;">شكراً لمتابعتكم</h1>
+                <p style="font-size: 1.5rem; margin: 30px 0; color: #f9d342;">ورشة عمل الجي كوم 1</p>
+                <p style="max-width: 600px; margin-bottom: 40px;">نتمنى لكم التوفيق في تطبيق هذه الاستراتيجيات، وتذكروا دائماً أن الإبداع والصدق هما مفتاح النجاح في عالم السوشيال ميديا.</p>
+                
+                <div class="signature">
+                    تحياتي <br>
+                    ابن خلدون
+                </div>
+            </div>
+
+        </div>
+
+        <!-- أدوات التحكم -->
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn">◀</button>
+            <div class="dots-container" id="dotsContainer"></div>
+            <button class="nav-btn" id="nextBtn">▶</button>
+            <span class="slide-counter" id="slideCounter">1 / 6</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsContainer = document.getElementById('dotsContainer');
+            const slideCounter = document.getElementById('slideCounter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // إنشاء النقاط (Dots)
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = document.querySelectorAll('.dot');
+
+            function updateSlide() {
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active');
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    }
+                });
+
+                dots.forEach((dot, index) => {
+                    dot.classList.remove('active');
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    }
+                });
+
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            }
+
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentSlide = index;
+                updateSlide();
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+            // التحكم عبر لوحة المفاتيح
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+                if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+            });
+
+            // تفعيل السحب باللمس للهواتف
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            const container = document.querySelector('.presentation-container');
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, {passive: true});
+
+            function handleSwipe() {
+                if (touchStartX - touchEndX > 50) {
+                    goToSlide(currentSlide + 1); // سحب لليسار (التالي في العربي)
+                }
+                if (touchEndX - touchStartX > 50) {
+                    goToSlide(currentSlide - 1); // سحب لليمين (السابق)
+                }
+            }
+        });
+    </script>
+</body>
+</html>
