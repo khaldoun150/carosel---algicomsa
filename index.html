@@ -1,452 +1,384 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ورشة عمل الجي كوم 1 - عرض تقديمي</title>
-    <!-- استيراد خط عربي أنيق -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-        /* إعدادات عامة */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاروسيل الجي كوم — 6 سلايدات</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#161a21;
+    --gold:#c9a227;
+    --gold-soft:#e8c95a;
+    --cream:#f6f1e7;
+    --ink:#0f1115;
+    --muted:#9aa3af;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI','Tahoma',system-ui,sans-serif;
+    background:var(--bg);
+    color:#e5e7eb;
+    padding:40px 20px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1400px;margin:0 auto}
+  header.top{
+    text-align:center;
+    margin-bottom:48px;
+    padding-bottom:28px;
+    border-bottom:1px solid #262b34;
+  }
+  header.top h1{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:-.5px;
+    margin-bottom:10px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  header.top p{color:var(--muted);font-size:15px}
+  .tag{
+    display:inline-block;
+    background:#1f242d;
+    color:var(--gold-soft);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:12px;
+    margin-top:14px;
+    border:1px solid #2a3038;
+  }
 
-        body {
-            background: #1a0b2e; /* بنفسجي غامق جداً */
-            color: #ffffff;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:32px;
+    justify-items:center;
+  }
 
-        /* تأثير خلفية متدرجة فخمة */
-        .bg-gradient {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at top right, #3b1b5e, #0c0418);
-            z-index: -1;
-        }
+  .slide{
+    width:540px;
+    height:540px;
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:18px;
+    padding:48px 44px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    border:1px solid rgba(0,0,0,.06);
+  }
 
-        /* حاوية العرض التقديمي */
-        .presentation-container {
-            width: 90%;
-            max-width: 1000px;
-            height: 80vh;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 30px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
-            position: relative;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
+  .slide.cover{
+    background:linear-gradient(160deg,#0f1115 0%,#1a1f28 60%,#0f1115 100%);
+    color:var(--cream);
+  }
+  .slide.cover::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 85% 15%,rgba(201,162,39,.28),transparent 45%),
+      radial-gradient(circle at 10% 90%,rgba(201,162,39,.12),transparent 55%);
+    pointer-events:none;
+  }
+  .slide.cover::after{
+    content:"";
+    position:absolute;
+    top:-60px;left:-60px;
+    width:220px;height:220px;
+    border:2px solid rgba(201,162,39,.25);
+    border-radius:50%;
+  }
+  .slide.cover > *{position:relative;z-index:1}
 
-        /* منطقة الشرائح */
-        .slides-wrapper {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
-        }
+  .slide.cta{
+    background:linear-gradient(160deg,#161a21 0%,#0f1115 100%);
+    color:var(--cream);
+  }
+  .slide.cta::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 20% 80%,rgba(201,162,39,.25),transparent 50%);
+    pointer-events:none;
+  }
+  .slide.cta > *{position:relative;z-index:1}
 
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-            pointer-events: none;
-        }
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:28px;
+    letter-spacing:.5px;
+  }
+  .slide.cover .topbar,
+  .slide.cta .topbar{color:var(--gold-soft)}
 
-        .slide.active {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand-mark{
+    width:22px;height:22px;border-radius:6px;
+    background:var(--gold);
+    display:inline-block;
+    position:relative;
+  }
+  .brand-mark::after{
+    content:"A";
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#0f1115;font-weight:900;font-size:13px;
+  }
 
-        /* تنسيق النصوص */
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            color: #ffffff;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
+  .num{
+    background:rgba(0,0,0,.08);
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:12px;
+  }
+  .slide.cover .num,
+  .slide.cta .num{background:rgba(201,162,39,.15)}
 
-        h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #f9d342; /* الأصفر الذهبي للعناوين الرئيسية */
-        }
+  .index-badge{
+    position:absolute;
+    top:28px;
+    left:32px;
+    font-size:120px;
+    font-weight:900;
+    color:rgba(15,17,21,.05);
+    line-height:1;
+    pointer-events:none;
+  }
+  .slide.cover .index-badge,
+  .slide.cta .index-badge{color:rgba(201,162,39,.10)}
 
-        h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: #ffffff;
-        }
+  h2.title{
+    font-size:34px;
+    font-weight:900;
+    line-height:1.25;
+    letter-spacing:-.5px;
+    margin-bottom:20px;
+    color:var(--ink);
+  }
+  .slide.cover h2.title,
+  .slide.cta h2.title{color:var(--cream)}
+  .slide.cover h2.title{font-size:42px}
 
-        .highlight {
-            color: #f9d342; /* الأصفر للنقاط الرئيسية */
-            font-weight: 700;
-        }
+  p.body{
+    font-size:19px;
+    line-height:1.7;
+    color:#3b3f47;
+    font-weight:500;
+  }
+  .slide.cover p.body,
+  .slide.cta p.body{color:#c9cdd4}
+  .slide.cover p.body{font-size:21px}
 
-        p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #e0e0e0;
-            max-width: 800px;
-            margin: 0 auto;
-        }
+  .accent-line{
+    width:56px;height:4px;
+    background:var(--gold);
+    border-radius:2px;
+    margin-bottom:24px;
+  }
 
-        ul {
-            list-style: none;
-            text-align: right;
-            display: inline-block;
-            max-width: 700px;
-            margin: 20px auto;
-        }
+  .punch{
+    margin-top:auto;
+    padding-top:20px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--gold);
+    border-top:1px dashed rgba(201,162,39,.4);
+  }
+  .slide.cover .punch,
+  .slide.cta .punch{color:var(--gold-soft);border-top-color:rgba(201,162,39,.35)}
 
-        li {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            padding-right: 25px;
-            position: relative;
-            color: #e0e0e0;
-        }
+  .follow-hint{
+    margin-top:18px;
+    padding:14px 18px;
+    background:rgba(201,162,39,.12);
+    border:1px solid rgba(201,162,39,.4);
+    border-radius:12px;
+    color:var(--gold-soft);
+    font-size:15px;
+    font-weight:700;
+    line-height:1.5;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .follow-hint .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(201,162,39,.2);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 4px rgba(201,162,39,.2)}
+    50%{box-shadow:0 0 0 8px rgba(201,162,39,.08)}
+  }
 
-        li::before {
-            content: "✦";
-            color: #f9d342;
-            position: absolute;
-            right: 0;
-            top: 2px;
-            font-size: 1.2rem;
-        }
+  .swipe{
+    position:absolute;
+    bottom:36px;
+    left:44px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    color:var(--gold-soft);
+    font-weight:700;
+  }
+  .swipe .arrow{
+    display:inline-block;
+    animation:slide 1.4s ease-in-out infinite;
+  }
+  @keyframes slide{
+    0%,100%{transform:translateX(0)}
+    50%{transform:translateX(-6px)}
+  }
 
-        .sub-text {
-            font-size: 1rem;
-            color: #b0b0b0;
-            margin-top: 5px;
-        }
+  @media(max-width:900px){
+    .slide{width:100%;max-width:540px;height:auto;aspect-ratio:1/1;padding:36px 28px}
+    h2.title{font-size:26px}
+    .slide.cover h2.title{font-size:32px}
+    p.body{font-size:16px}
+    .slide.cover p.body{font-size:17px}
+    .index-badge{font-size:90px}
+    .follow-hint{font-size:13px;padding:12px 14px}
+  }
 
-        .logo-text {
-            font-size: 1.5rem;
-            color: #f9d342;
-            letter-spacing: 2px;
-            border-bottom: 2px solid #f9d342;
-            padding-bottom: 10px;
-            display: inline-block;
-        }
-
-        .signature {
-            font-size: 1.5rem;
-            color: #f9d342;
-            font-weight: 900;
-            margin-top: 30px;
-            letter-spacing: 1px;
-        }
-
-        /* أزرار التحكم */
-        .controls {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 10px 20px;
-            border-radius: 50px;
-            backdrop-filter: blur(5px);
-        }
-
-        .nav-btn {
-            background: transparent;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .nav-btn:hover {
-            background: #f9d342;
-            color: #1a0b2e;
-            border-color: #f9d342;
-        }
-
-        .dots-container {
-            display: flex;
-            gap: 10px;
-            margin: 0 15px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .dot.active {
-            background: #f9d342;
-            transform: scale(1.2);
-            box-shadow: 0 0 10px #f9d342;
-        }
-
-        .slide-counter {
-            color: #ffffff;
-            font-size: 0.9rem;
-            opacity: 0.6;
-        }
-
-        /* تنسيق للهواتف */
-        @media (max-width: 768px) {
-            .presentation-container {
-                padding: 20px;
-                height: 90vh;
-                width: 95%;
-            }
-            h1 { font-size: 2.2rem; }
-            h2 { font-size: 1.8rem; }
-            h3 { font-size: 1.5rem; }
-            p, li { font-size: 1rem; }
-            .controls { padding: 8px 15px; gap: 10px; }
-            .nav-btn { width: 35px; height: 35px; font-size: 1rem; }
-        }
-    </style>
+  @media print{
+    body{background:#fff;padding:0;color:#000}
+    header.top{display:none}
+    .grid{display:block}
+    .slide{
+      width:1080px;
+      height:1080px;
+      margin:0 auto;
+      page-break-after:always;
+      break-after:page;
+      border-radius:0;
+      box-shadow:none;
+      border:none;
+      padding:96px 88px;
+    }
+    h2.title{font-size:64px}
+    .slide.cover h2.title{font-size:80px}
+    p.body{font-size:36px}
+    .slide.cover p.body{font-size:40px}
+    .topbar{font-size:24px}
+    .brand-mark{width:40px;height:40px}
+    .brand-mark::after{font-size:22px}
+    .num{font-size:22px;padding:8px 22px}
+    .index-badge{font-size:220px;top:56px;left:64px}
+    .accent-line{width:100px;height:8px}
+    .punch{font-size:28px}
+    .follow-hint{font-size:28px;padding:24px 32px}
+    .follow-hint .dot{width:14px;height:14px}
+    .swipe{font-size:26px;bottom:72px;left:88px}
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-    <div class="bg-gradient"></div>
+  <header class="top">
+    <h1>كاروسيل الجي كوم — 6 سلايدات</h1>
+    <p>حملة إعلانية على انستقرام · الهدف: زيادة المتابعين (Follow)</p>
+    <span class="tag">جاهز للمعاينة · جاهز للطباعة PDF</span>
+  </header>
 
-    <div class="presentation-container">
-        <div class="slides-wrapper">
-            
-            <!-- الشريحة 1: العنوان -->
-            <div class="slide active" data-index="0">
-                <div class="logo-text">✦ ورشة عمل ✦</div>
-                <h1>الجي كوم 1</h1>
-                <p style="margin-top: 20px; font-size: 1.4rem;">استراتيجيات النمو والتسويق عبر السوشيال ميديا</p>
-                <div style="margin-top: 50px; font-size: 1.2rem; color: #aaa;">تقديم: <span class="highlight">فريق الخبراء</span></div>
-            </div>
+  <div class="grid">
 
-            <!-- الشريحة 2: أساسيات الكاروسيل -->
-            <div class="slide" data-index="1">
-                <h2>📱 أساسيات الكاروسيل الناجح</h2>
-                <p style="margin-bottom: 20px;">في <span class="highlight">تيك توك</span> و <span class="highlight">إنستقرام</span></p>
-                <ul>
-                    <li><span class="highlight">المقدمة الجذابة (The Hook):</span> أول شريحة يجب أن تخطف الأنفار وتجبر المستخدم على السحب.</li>
-                    <li><span class="highlight">القيمة المضافة (Value):</span> كل شريحة تقدم معلومة مفيدة، أو حل لمشكلة، أو سر من أسرار النجاح.</li>
-                    <li><span class="highlight">التسلسل المنطقي (Storytelling):</span> رحلة المستخدم من المشكلة إلى الحل بخطوات واضحة.</li>
-                    <li><span class="highlight">الدعوة لاتخاذ إجراء (CTA):</span> الشريحة الأخيرة دائماً تطلب التعليق، الحفظ، أو زيارة الرابط.</li>
-                    <li style="color:#f9d342;">💡 <span class="highlight">نصيحة:</span> بالنسبة لتيك توك، اجعل الرسائل أسرع وأكثر إيقاعاً. ولإنستقرام، ركز على الجماليات والعمق المعلوماتي.</li>
-                </ul>
-            </div>
-
-            <!-- الشريحة 3: التطبيق على المجال -->
-            <div class="slide" data-index="2">
-                <h2>🎯 تطبيق الكاروسيل على مجالك</h2>
-                <p style="margin-bottom: 30px;">المجال المستهدف: <span class="highlight">Algicomsa Store</span> (قطاع الصحة والتجميل والخدمات المتميزة)</p>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; width: 100%;">
-                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; width: 45%; min-width: 250px;">
-                        <h3 style="font-size:1.2rem; color:#f9d342;">على إنستقرام</h3>
-                        <ul>
-                            <li><span class="highlight">الجمال البصري:</span> صور عالية الجودة للمنتجات/الخدمات.</li>
-                            <li><span class="highlight">إثبات اجتماعي:</span> كاروسيل يعرض "قبل وبعد" أو شهادات العملاء.</li>
-                            <li><span class="highlight">تعليمي:</span> شرح مكونات المنتج وفوائده الطبية/التجميلية.</li>
-                        </ul>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; width: 45%; min-width: 250px;">
-                        <h3 style="font-size:1.2rem; color:#f9d342;">على تيك توك</h3>
-                        <ul>
-                            <li><span class="highlight">السرعة:</span> كاروسيل "خاطف" يوضح 3 خطوات سريعة لاستخدام المنتج.</li>
-                            <li><span class="highlight">التفاعل:</span> طرح سؤال في الشريحة الأولى لتشجيع التعليقات.</li>
-                            <li><span class="highlight">الاتجاهات:</span> ربط المحتوى بترندات الصوت والموسيقى الرائجة.</li>
-                        </ul>
-                    </div>
-                </div>
-                <p style="margin-top: 20px; font-size: 0.9rem; color:#aaa;">🔗 مثال تطبيقي: محتوى يشرح "كيف تحصل على بشرة صافية في 7 أيام" بمنتجات من Algicomsa.</p>
-            </div>
-
-            <!-- الشريحة 4: المنافسين والريفرنس مودل -->
-            <div class="slide" data-index="3">
-                <h2>🏆 أهم المنافسين ومراجع النجاح</h2>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%;">
-                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; width: 45%; min-width: 200px;">
-                        <h3 style="font-size:1.3rem; color:#f9d342;">الحسابات الأجنبية</h3>
-                        <ul>
-                            <li><span class="highlight">@dermdoctor</span> (تعليم طب التجميل - كاروسيل معلوماتي ممتاز).</li>
-                            <li><span class="highlight">@skincarebytia</span> (عرض نتائج ومنتجات بجماليات عالية).</li>
-                            <li><span class="highlight">@dr.mike</span> (محتوى صحي وتوعوي بأسلوب سريع على تيك توك).</li>
-                        </ul>
-                        <p class="sub-text">الدرس المستفاد: الجمع بين العلم والجاذبية البصرية.</p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; width: 45%; min-width: 200px;">
-                        <h3 style="font-size:1.3rem; color:#f9d342;">الحسابات العربية</h3>
-                        <ul>
-                            <li><span class="highlight">@dr.ahmed_skincare</span> (خبير عربي في العناية بالبشرة، يقدم نصائح قيمة).</li>
-                            <li><span class="highlight">@beauty_arabia</span> (مجلة تجميل عربية تقدم مراجعات منتجات).</li>
-                            <li><span class="highlight">@saudi_fit_life</span> (محتوى صحي ولياقة عالي التفاعل).</li>
-                        </ul>
-                        <p class="sub-text">الدرس المستفاد: استخدام اللغة المحلية والثقة والوضوح.</p>
-                    </div>
-                </div>
-                <p style="margin-top: 10px; font-size:0.9rem; color:#f9d342;">⭐ المرجع الأساسي: دراسة هيكل الكاروسيل الخاص بـ "Dermatologist Dr. Dray" و "هبة السيد" لتحقيق أعلى معدلات حفظ (Save).</p>
-            </div>
-
-            <!-- الشريحة 5: خطة النشر -->
-            <div class="slide" data-index="4">
-                <h2>📅 خطة النشر (3 أشهر)</h2>
-                <p style="margin-bottom: 20px;">المعادلة الذهبية: <span class="highlight">6 ريلز + 3 كاروسيل</span> شهرياً</p>
-                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 600px; margin: 0 auto; text-align: right;">
-                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
-                        <span class="highlight">📍 الشهر الأول (الترسيخ):</span> <br> 2 كاروسيل "من نحن؟ وما هي منتجاتنا؟" + 6 ريلز تعريفية عن الفوائد.
-                    </div>
-                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
-                        <span class="highlight">📍 الشهر الثاني (التفاعل):</span> <br> 3 كاروسيل تعليمية "كيفية الاستخدام" + 6 ريلز تفاعلية (أسئلة وأجوبة، مسابقات).
-                    </div>
-                    <div style="background: rgba(249, 211, 66, 0.1); border-right: 4px solid #f9d342; padding: 15px; border-radius: 5px;">
-                        <span class="highlight">📍 الشهر الثالث (التحويل):</span> <br> 3 كاروسيل "عروض وخصومات" + 6 ريلز لقصص نجاح العملاء وشهاداتهم.
-                    </div>
-                </div>
-                <p style="margin-top: 25px; font-size:0.9rem; color:#aaa;">يجب أن تتنوع الأوقات بين الصباح (لإنستقرام) والمساء (لتيك توك) حسب ذروة الجمهور.</p>
-            </div>
-
-            <!-- الشريحة 6: الخاتمة -->
-            <div class="slide" data-index="5">
-                <h1 style="font-size: 3rem;">شكراً لمتابعتكم</h1>
-                <p style="font-size: 1.5rem; margin: 30px 0; color: #f9d342;">ورشة عمل الجي كوم 1</p>
-                <p style="max-width: 600px; margin-bottom: 40px;">نتمنى لكم التوفيق في تطبيق هذه الاستراتيجيات، وتذكروا دائماً أن الإبداع والصدق هما مفتاح النجاح في عالم السوشيال ميديا.</p>
-                
-                <div class="signature">
-                    تحياتي <br>
-                    ابن خلدون
-                </div>
-            </div>
-
-        </div>
-
-        <!-- أدوات التحكم -->
-        <div class="controls">
-            <button class="nav-btn" id="prevBtn">◀</button>
-            <div class="dots-container" id="dotsContainer"></div>
-            <button class="nav-btn" id="nextBtn">▶</button>
-            <span class="slide-counter" id="slideCounter">1 / 6</span>
-        </div>
+    <!-- SLIDE 1 -->
+    <div class="slide cover">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">1 / 6</span>
+      </div>
+      <h2 class="title">أغلى غلطة بمطبخك…<br>ما تبان إلا بعد الشراء</h2>
+      <p class="body">فلوس تروح على جهاز ما يناسبك، أو يخرب بدري.<br>هالست نقاط تختصر عليك الطريق — احفظها قبل لا تشتري.</p>
+      <div class="swipe"><span class="arrow">↤</span> اسحب</div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const slides = document.querySelectorAll('.slide');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            const dotsContainer = document.getElementById('dotsContainer');
-            const slideCounter = document.getElementById('slideCounter');
-            let currentSlide = 0;
-            const totalSlides = slides.length;
+    <!-- SLIDE 2 -->
+    <div class="slide">
+      <div class="index-badge">1</div>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">2 / 6</span>
+      </div>
+      <div class="accent-line"></div>
+      <h2 class="title">الغلط الأول: تختار على السعر…<br>وتنسى قطع الغيار</h2>
+      <p class="body">الرخيص اللي ما له وكيل ولا قطع غيار يطلع أغلى.<br>قبل تدفع، اسأل: فيه ضمان؟ قطع غياره متوفرة؟ مين يصلحه؟</p>
+      <div class="punch">→ السعر لحاله ما يحكم</div>
+    </div>
 
-            // إنشاء النقاط (Dots)
-            slides.forEach((_, index) => {
-                const dot = document.createElement('div');
-                dot.classList.add('dot');
-                if (index === 0) dot.classList.add('active');
-                dot.addEventListener('click', () => goToSlide(index));
-                dotsContainer.appendChild(dot);
-            });
+    <!-- SLIDE 3 -->
+    <div class="slide">
+      <div class="index-badge">2</div>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">3 / 6</span>
+      </div>
+      <div class="accent-line"></div>
+      <h2 class="title">الغلط الثاني: تشتري بدون<br>ما تقيس مطبخك</h2>
+      <p class="body">قيس المكان والكهرباء والفتحة قبل.<br>الجهاز الكبير يزحم، والصغير ما يكفي — والاثنين يغبنون.</p>
+      <div class="punch">→ القياس قبل الطلب</div>
+    </div>
 
-            const dots = document.querySelectorAll('.dot');
+    <!-- SLIDE 4 -->
+    <div class="slide">
+      <div class="index-badge">3</div>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">4 / 6</span>
+      </div>
+      <div class="accent-line"></div>
+      <h2 class="title">للعناية: نظف بعد كل استخدام…<br>ولا تغمر القاعدة</h2>
+      <p class="body">افصل الكهرباء، ونظف الأجزاء اللي تنفك بس.<br>الماء على القاعدة أو الفتحات يخرب الجهاز أسرع من الاستخدام.</p>
+      <div class="punch">→ التنظيف الصح = عمر أطول</div>
+    </div>
 
-            function updateSlide() {
-                slides.forEach((slide, index) => {
-                    slide.classList.remove('active');
-                    if (index === currentSlide) {
-                        slide.classList.add('active');
-                    }
-                });
+    <!-- SLIDE 5 -->
+    <div class="slide">
+      <div class="index-badge">4</div>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">5 / 6</span>
+      </div>
+      <div class="accent-line"></div>
+      <h2 class="title">خطوة تنسى:<br>التهوية وإزالة الجير</h2>
+      <p class="body">خلك فاتح مجال حول الجهاز، ونظف الجير من الغلاية أو القمع بخل وماء حسب الدليل.<br>تراكمه يضعف الأداء.</p>
+      <div class="punch">→ التهوية والجير</div>
+    </div>
 
-                dots.forEach((dot, index) => {
-                    dot.classList.remove('active');
-                    if (index === currentSlide) {
-                        dot.classList.add('active');
-                    }
-                });
+    <!-- SLIDE 6 -->
+    <div class="slide cta">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark"></span><span>ALGICOM</span></div>
+        <span class="num">6 / 6</span>
+      </div>
+      <div class="accent-line"></div>
+      <h2 class="title">هذا مو كل شي…</h2>
+      <p class="body">هذي أساسيات تنفعك قبل الشراء وبعده.<br>ننزل مثلها بين فترة وفترة — وكل مرة نضيف نصيحة تختصر عليك قرار.</p>
 
-                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
-            }
+      <div class="follow-hint">
+        <span class="dot"></span>
+        <span>اللي جاي أحلى… خلك قريب لا يفوتك شي</span>
+      </div>
 
-            function goToSlide(index) {
-                if (index < 0) index = totalSlides - 1;
-                if (index >= totalSlides) index = 0;
-                currentSlide = index;
-                updateSlide();
-            }
+      <div class="punch">@algicomsa · شاركها مع اللي بيجهز مطبخه</div>
+    </div>
 
-            prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-            nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+  </div>
 
-            // التحكم عبر لوحة المفاتيح
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
-                if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
-            });
-
-            // تفعيل السحب باللمس للهواتف
-            let touchStartX = 0;
-            let touchEndX = 0;
-
-            const container = document.querySelector('.presentation-container');
-            container.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, {passive: true});
-
-            container.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
-            }, {passive: true});
-
-            function handleSwipe() {
-                if (touchStartX - touchEndX > 50) {
-                    goToSlide(currentSlide + 1); // سحب لليسار (التالي في العربي)
-                }
-                if (touchEndX - touchStartX > 50) {
-                    goToSlide(currentSlide - 1); // سحب لليمين (السابق)
-                }
-            }
-        });
-    </script>
+</div>
 </body>
 </html>
